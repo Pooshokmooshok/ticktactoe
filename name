@@ -13,6 +13,28 @@ public class TikTacToe{
         String[][] game = {{"1","o","3"},{"x","5","x"},{"7","8","x"}};
         System.out.println(game[0][0]+" | "+game[0][1]+" | "+game[0][2]+"\n"+"---------"+"\n"+game[1][0]+" | "+game[1][1]+" | "+game[1][2]+"\n"+"---------"+"\n"+game[2][0]+" | "+game[2][1]+" | "+game[2][2]);
     }
+
+    public static String getMove(String[][] g){
+        Scanner input = new Scanner(System.in);
+        System.out.println("what's your move?");
+        String m = input.nextLine();
+        boolean c = check(m, g);
+        if(!c){
+        do{
+        System.out.println("Move not avalible, give a diffrent move:");
+        m = input.nextLine();
+        c = check(m, g);} while(!c);}
+        return m;
+
+    public static boolean check(String m, String[][] g){
+    //check if spot is open
+        boolean c = false;
+        for(int i=0; i<3; i++){
+        for(int j=0; j<3; j++){
+        if(g[i][j].equals(m)){
+        c = true;}}}
+        return c;
+    }
 }
 
 
